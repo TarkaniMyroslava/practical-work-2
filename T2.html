@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Нова публікація</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Нова публікація</h1>
+
+    <div class="layout">
+      <form class="form" id="post-form" action="#" method="post">
+        <div class="field">
+          <label for="title">Назва</label>
+          <input id="title" name="title" type="text" required minlength="3" maxlength="80"
+                 placeholder="Напр. Ранок на Дніпрі" aria-describedby="title-hint">
+          <p class="field__hint" id="title-hint">Від 3 до 80 символів.</p>
+        </div>
+
+        <div class="field">
+          <label for="description">Опис</label>
+          <textarea id="description" name="description" rows="4" required minlength="10"
+                    maxlength="500" aria-describedby="desc-hint"></textarea>
+          <p class="field__hint" id="desc-hint">Розкажіть, що на зображенні або в треку (мінімум 10 символів).</p>
+        </div>
+
+        <div class="field">
+          <label for="media">Зображення або аудіотрек</label>
+          <input id="media" name="media" type="file" required accept="image/*,audio/*"
+                 aria-describedby="media-hint">
+          <p class="field__hint" id="media-hint">JPG, PNG, WebP, MP3 або WAV.</p>
+        </div>
+
+        <div class="row">
+          <div class="field field--grow">
+            <label for="category">Категорія</label>
+            <select id="category" name="category" required>
+              <option value="" selected disabled>Оберіть категорію</option>
+              <option value="photo">Фото</option>
+              <option value="illustration">Ілюстрація</option>
+              <option value="music">Музика</option>
+              <option value="podcast">Подкаст</option>
+            </select>
+          </div>
+
+          <div class="field field--toggle">
+            <label class="toggle" for="private">
+              <input id="private" name="private" type="checkbox" role="switch">
+              <span class="toggle__track" aria-hidden="true"></span>
+              <span class="toggle__text">Приватний доступ</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="reset" class="btn btn--ghost">Скинути</button>
+          <button type="submit" class="btn btn--primary">Опублікувати</button>
+        </div>
+      </form>
+
+      <aside class="preview" aria-label="Попередній перегляд">
+        <figure class="card">
+          <div class="card__media">
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">
+              <rect width="160" height="100" fill="#dde3f1"/>
+              <circle cx="46" cy="36" r="10" fill="#9fb0dd"/>
+              <path d="M0 100 L52 52 L84 80 L112 58 L160 100 Z" fill="#9fb0dd"/>
+            </svg>
+            <img id="preview-img" alt="" hidden>
+          </div>
+          <figcaption class="card__caption">
+            <strong id="preview-title">Назва публікації</strong>
+            <span id="preview-meta">Файл ще не обрано</span>
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const title = document.getElementById('title');
+    const media = document.getElementById('media');
+    const img = document.getElementById('preview-img');
+    const svg = document.querySelector('.card__media svg');
+    const pTitle = document.getElementById('preview-title');
+    const pMeta = document.getElementById('preview-meta');
+
+    title.addEventListener('input', () => {
+      pTitle.textContent = title.value.trim() || 'Назва публікації';
+    });
+
+    media.addEventListener('change', () => {
+      const f = media.files[0];
+      if (!f) { img.hidden = true; svg.hidden = false; pMeta.textContent = 'Файл ще не обрано'; return; }
+      pMeta.textContent = f.name;
+      if (f.type.startsWith('image/')) {
+        img.src = URL.createObjectURL(f);
+        img.hidden = false;
+        svg.hidden = true;
+      } else { img.hidden = true; svg.hidden = false; }
+    });
+
+    document.getElementById('post-form').addEventListener('reset', () => {
+      img.hidden = true; svg.hidden = false;
+      pTitle.textContent = 'Назва публікації';
+      pMeta.textContent = 'Файл ще не обрано';
+    });
+  </script>
+</body>
+</html>
